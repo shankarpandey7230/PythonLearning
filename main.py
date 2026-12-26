@@ -649,7 +649,7 @@ from typing import overload, cast
 
 # Tuple indexes :Each item/element in a tuple has its own unique index. This index can be used to access any particular item from the tuple. The first item has index [0], 
 
-country =("Spain", "Nepal", "Germany", "Australia")
+# country =("Spain", "Nepal", "Germany", "Australia")
 # print(country[0])
 # print(country[1])
 # print(country[-1])
@@ -3043,3 +3043,51 @@ country =("Spain", "Nepal", "Germany", "Australia")
 # In conclusion, the shutil module is a powerful tool for automating file and directory-related tasks in Python. Whether you are a beginner or an experienced Python developer, the shutil module is an essential tool to have in your toolbox.
 #
 # # Deleting a directory
+
+
+# Requests module in python is an http library that enables developers to send HTTPs request in Python.This module enables us to send HTTP requests using Python code and makes it possible to interact with APIs and web services.
+
+# pip install requests
+
+
+# Once we have installed Request module, we can start using it to send HTTP request.
+#
+# import requests
+# response = requests.get("https://en.wikipedia.org/wiki/Main_Page")
+# print(response.text)
+
+#
+#
+# import requests
+#
+# headers = {
+#     "User-Agent": "PythonLearningApp/1.0 (learning project)"
+# }
+#
+# response = requests.get(
+#     "https://en.wikipedia.org/wiki/Main_Page",
+#     # headers=headers
+# )
+#
+# print(response.text)
+
+
+
+# Post Request: It sends a POST request to a web service and includes a custom header.
+
+
+# import requests
+#
+# url = "https://httpbin.org/post"
+# headers = {
+#     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
+#     "Content-Type": "application/json"
+# }
+# data = {
+#     "username": "myusername",
+#     "password": "mypassword"
+# }
+#
+# response = requests.post(url, headers=headers, json=data)
+#
+# print(response.text)
