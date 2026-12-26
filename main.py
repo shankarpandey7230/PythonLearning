@@ -1,5 +1,6 @@
 # # import pandas
 # # print("pandas version:", pandas.__version__)
+import functools
 import time
 from os import name
 from typing import overload, cast
@@ -3091,3 +3092,79 @@ from typing import overload, cast
 # response = requests.post(url, headers=headers, json=data)
 #
 # print(response.text)
+
+
+
+# bs4 Module
+# There is another module called BeautifulSoup which is used for web scraping in Python. I have personally used bs4 module to finish a lot of freelancing task.
+
+
+
+# Generators in python are special type of functions that allows us to create an iterable sequence of values. A generator function returns a generator object, which can be used to generate the values one by one as you iterate over it. Generators are powerful tool for working with large or complex data sets, as they allow you to generate the values on the fly, rather than having to create and store the entire sequence in memory.
+
+# Creating a generator: we can create a generator using the yield statement in a funciton. The yield statement returns a value from the generator and suspends the execution of the funciton until next value is requested.
+
+# def my_generator():
+#     for i in range(5):
+#         yield i
+# gen = my_generator()
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+
+# the generator function returns a generator object which can be used to generate the values in the range of 0-4. the next() function is used to request the next value from the generator and the generator resumes its execution until it encounter another yield statement or until it reaches the end of the function.
+
+# Generators offer several benefits over other types of sequences, such as lists, tuples and sets.One of the main benefits of generators is that they allow us to generate the values on-the-fly, rather that having to create and store the entire sequence in the memory. This makes generators a powerful tool for working with large or complex data sets, as you can generate the values as you need them, rather than having to store them all in memory at once.
+
+# Another benefit of generators is that they are lazy, which means that the values are generated only when they are requested.this allows you to generate the values in more efficient and memory-friendly manner as you dont have to generate all the values up front.
+
+
+# Function Caching is a technique for improving the performance of a program by storing the results of a function call so that you can reuse the results instead of recomputing them every time the function is called. This can be particularly useful when function is computationally expensive, or when the inputs to function are unlikely to change frequently.
+
+# In python, function caching can be achieved using the functions. Iru_cache decorator. The functools.Iru_cache decorator is used to cache the results of a functions so that you can reuse the results instead of recomputing them every time the fucntion is called.
+
+# import functools
+# @functools.lru_cache(maxsize=None)
+# def fib(n):
+#     if n < 2:
+#         return n
+#     return fib(n - 1) + fib(n - 2)
+# print(fib(20))
+
+# The functools.lru_cache decorator is used to cache the results of the fib function. The maxsize parameter is used to specify the maximum number of results to cache. If the maxsize is set to None, the cahce will have an unlimited size.
+
+# Function caching can have a significant impact on the perfomrance of program, particularly for computationally expensive functions.By caching the results fo a function you can avoid having to recompute the results everytime the function is called which can save a significant amount of time and computaitonal resources.
+
+# Another benefit of function caching is that it can simplify the code of program by removing the need of manually cache the results of a funciton. With the functools.lru_cache decorator, the caching is handled automatically, so we can focus on wrting the core logic of our program.
+
+# Fucntion Caching is a techniques for improving the performance of a program by storing the results of a function so that we can reuse the results instead of recomputing them everytime the function is called. In Python 3 the function caching can be  achieved using the functools.lru_cache decorator, which provides an easy and efficient way to cache the results of a function. Whether you're writing a computationally expensive program, or just want to simplify your code, function caching is a great technique to have in your toolbox.
+
+
+from functools import lru_cache
+import time
+
+
+@lru_cache(maxsize=None)
+def fx(n):
+    time.sleep(5)
+    return n * 5
+
+
+print(fx(20))
+print("done for 20")
+print(fx(2))
+print("done for 2")
+print(fx(6))
+print("done for 6")
+
+print(fx(20))
+print("done for 20")
+print(fx(2))
+print("done for 2")
+print(fx(6))
+print("done for 6")
+print(fx(61))
+print("done for 61")
+# Output: 6765
