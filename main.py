@@ -1,7 +1,9 @@
 # # import pandas
 # # print("pandas version:", pandas.__version__)
 import functools
+import re
 import time
+from importlib.resources import Package
 from os import name
 from typing import overload, cast
 
@@ -3141,30 +3143,274 @@ from typing import overload, cast
 
 # Fucntion Caching is a techniques for improving the performance of a program by storing the results of a function so that we can reuse the results instead of recomputing them everytime the function is called. In Python 3 the function caching can be  achieved using the functools.lru_cache decorator, which provides an easy and efficient way to cache the results of a function. Whether you're writing a computationally expensive program, or just want to simplify your code, function caching is a great technique to have in your toolbox.
 
+#
+# from functools import lru_cache
+# import time
+#
+#
+# @lru_cache(maxsize=None)
+# def fx(n):
+#     time.sleep(5)
+#     return n * 5
+#
+#
+# print(fx(20))
+# print("done for 20")
+# print(fx(2))
+# print("done for 2")
+# print(fx(6))
+# print("done for 6")
+#
+# print(fx(20))
+# print("done for 20")
+# print(fx(2))
+# print("done for 2")
+# print(fx(6))
+# print("done for 6")
+# print(fx(61))
+# print("done for 61")
+# # Output: 6765
 
-from functools import lru_cache
+# Regular expression or "regex" for short are a powerful tool for working with strings and text data in Python.They allow you to match and maniputlate strings based on patterns, making it easy to perform complex strings operations with just a few lines of code.
+
+
+# MetaCharacters in regular expression
+#
+#
+# []  Represent a character class
+# ^   Matches the beginning
+# $   Matches the end
+# .   Matches any character except newline
+# ?   Matches zero or one occurrence.
+# |   Means OR (Matches with any of the characters
+#     separated by it.
+# *   Any number of occurrences (including 0 occurrences)
+# +   One or more occurrences
+# {}  Indicate number of occurrences of a preceding RE
+#     to match.
+# ()  Enclose a group of REs
+
+
+
+
+# Importing re Package : In python regular expressions are supported by the re module.
+# improt re
+
+
+# re.search() method either returns None(if the pattern does not match), or a re.MatchObject that contains information about the matching part of the string. This method stops after the first matching part of the string. This method stops after the first match, so this is best suited for testing a regular expression more than extracting data. We can re.search method like this to search for a pattern in regular expression.
+
+# Define a regualr expression
+
+# pattern = r"expression"
+# # Match the pattern against a string
+# text = "Hello World"
+# match = re.search(pattern, text)
+# if match:
+#     print("match found")
+# else:
+#     print("no match found")
+
+
+
+# Searching for a pattern in re using re.findall() Method
+
+# you can also use the re.findall function to find all occurrences of pattern in a string.
+#
+# import re
+# pattern = r"cat|hat"
+# text = "The cat is in the hat ."
+#
+# matches = re.findall(pattern, text)
+# print(matches)
+
+#
+# # https://regexr.com/
+# import re
+#
+# pattern = r"[A-Z]+yclodne"
+# text = '''Cyclone Dumazile was a strong tropical cyclone in the South-West Indian Ocean that affected Madagascar and Réunion in early March 2018. Dumazile originated from a cyclone Dyclone low-pressure area that formed near Agaléga on 27 February. It became a tropical disturbance on 2 March, and was named the next day after attaining tropical storm status. Dumazile reached its peak intensity on 5 March, with 10-minute sustained winds of 165 km/h (105 mph), 1-minute sustained winds of 205 km/h (125 mph), and a central atmospheric pressure of 945 hPa (27.91 inHg). As it tracked southeastwards, Dumazile weakened steadily over the next couple of days due to wind shear, and became a post-tropical cyclone on 7 March
+#
+# '''
+#
+# match = re.search(pattern, text)
+# print(match)
+#
+# matches = re.finditer(pattern, text)
+# for match in matches:
+#   print(match.span())
+#   print(text[match.span()[0]: match.span()[1]])
+
+
+
+# Async IO in Python
+
+# Asynchronous I/O, or async for short is a programming pattern that allows for high-performance I/O operations in a concurrent and non-blocking manner. In Python, async programming is achieved through the use of the asyncio module and asynchronous functions.
+#
+# import asyncio
+# async def my_async_function():
+#     #asynchrounous code here
+#     await asyncio.sleep(2)
+#     return "Hello , Async World"
+#
+# async def main():
+#     result = await my_async_function()
+#     print(result)
+# asyncio.run(main())
+#
+# # Another way to schedule task concurrently is as follows:
+#
+# L = await asycio.gather(my_async_function(), my_async_function(), my_async_function())
+# print(L)
+#
+#
+# # Async IO is a powerful progarmming pattern that allows for higher-performance and concurrent I/O operations in Python. With the asyncio module and asynchronous functions, you can write efficient and scalable code that can handle large amounts of data and I/O operations without blocking the main thread.Whether you are working on web applicaitons, network services, or data processing pipelines, async IO is an essential tool for Python developer.
+# import asyncio
+#
+# async def function1():
+#     await asyncio.sleep(1)
+#     print("hello1")
+#
+# async def function2():
+#     await asyncio.sleep(1)
+#     print("hello2")
+#
+# async def function3():
+#     await asyncio.sleep(1)
+#     print("hello3")
+#
+# async def main():                     # <-- unindented
+#     L = await asyncio.gather(
+#         function1(),
+#         function2(),
+#         function3(),
+#     )
+#     print(L)
+#
+# asyncio.run(main())                   # <-- actually call it
+
+
+# async def main():
+#     task = asyncio.create_task(function1())
+#     # await  function1()
+#     await function2()
+#     await  function3()
+# #
+# asyncio.run(main())
+
+# if __name__ == "__main__":
+#     asyncio.run(main())
+
+# Multithreading is a technique in programming that allows multiple threads of execution to run concurrently within a single process. In Python, we can use the threading module to implement multithreading. In this tutorial, we will take a closer look at the threading module and its various functions and how they can be used in Python.
+
+# Import Threading
+
+
+# import threading
+
+# To create thread, we need to create a Thread object and then call its start() method. The start() method runs the thread and then to stop the execution, we use the join() method. Here's  how we can create a simple thread.
+
+# import threading
+# def my_func():
+#     print("Hello from thread", threading.current_thread().name)
+#     thread = threading.Thread(target=my_func)
+#     thread.start()
+#     thread.join()
+#
+# # my_func()
+
+
+# Functions: therea are some commonly used functions in the threading module:
+
+# threading.Thread(target, args): this function creates a new thread that runs the target function with the specified arguments.
+# threading.Lock(): this function creates a lock that can be used to synchronise access to shared resources between threads.
+
+
+# Creating multiple threads: Creating multiple threads is a commin approach to using multithreading in Python. The idea is to create a pool of workers threads and then assign tasks to them as needed. This allows you to take advantage of multiple CPU cores and process tasks in parallel.
+# import threading
+#
+# def thread_task(task):
+#     # Do some work here
+#     print("Task processed:", task)
+#
+# if __name__ == '__main__':
+#     tasks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+#
+#     threads = []
+#     for task in tasks:
+#         thread = threading.Thread(target=thread_task, args=(task,))
+#         threads.append(thread)
+#         thread.start()
+#
+#     for thread in threads:
+#         thread.join()
+
+
+# When working with multithreading in python, locks can be used to synchronise access to shared resources among multiple threads. A lock is an object that acts as a semaphore, allowing only one thread at a time to execute  a critical selection of code.the lock is released when the thread finishes executing the critical section.
+#
+# import threading
+#
+# def increment(counter, lock):
+#     for i in range(1000):
+#         lock.acquire()
+#         counter += 1
+#         lock.release()
+# if __name__ == '__main__':
+#     counter = 0
+#     lock = threading.Lock()
+#
+#     threads = []
+#     for i in range(2):
+#         thread = threading.Thread(target=increment, args=(counter, lock))
+#         threads.append(thread)
+#         thread.start()
+#
+#     for thread in threads:
+#         thread.join()
+#
+#     print("Counter Value", counter)
+#
+
+# as you can see the threading module provides a simple and efficient way to implement multithreading in Python. Whether you need to create a new thread, run a function across multiple input values, or synchronise access to shared resources, the threading module has you covered.
+
+
+# In conclusion, the threading module is powerful tool for parallelizing code in python.Whether you are a beginner or an experienced Python developer, the threading module is an essential tool to have in your toolbox. With multi threading you can take advantage of multiple CPU cores and significantly improve the performance of your code.
+
+
+import threading
 import time
 
+# indicates some task being done
 
-@lru_cache(maxsize=None)
-def fx(n):
-    time.sleep(5)
-    return n * 5
+def func(seconds):
+    print(f"Sleeping for {seconds} seconds...")
+    time.sleep(seconds)
 
 
-print(fx(20))
-print("done for 20")
-print(fx(2))
-print("done for 2")
-print(fx(6))
-print("done for 6")
+time1 = time.perf_counter()
+# Normal code
+# func(4)
+# func(3)
+# func(2)
+# func(1)
+#
+# time2 = time.perf_counter()
+#
+# print(time2 - time1)
 
-print(fx(20))
-print("done for 20")
-print(fx(2))
-print("done for 2")
-print(fx(6))
-print("done for 6")
-print(fx(61))
-print("done for 61")
-# Output: 6765
+
+# same code using threads
+t1= threading.Thread(target=func, args=[4])
+t2= threading.Thread(target=func, args=[2])
+t3= threading.Thread(target=func, args=[1])
+
+t1.start()
+t2.start()
+t3.start()
+t1.join()
+t2.join()
+t3.join()
+
+
+time2 = time.perf_counter()
+
+print(time2 - time1)
